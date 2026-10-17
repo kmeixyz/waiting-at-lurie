@@ -1,0 +1,75 @@
+.intro-picture.intro-light { background:#fbefd9; }
+/* The cover's sky and hills reach past its frame to fill any letterbox. */
+.intro-light .light-cover { display:block; width:100%; height:100%; min-width:0; min-height:0; overflow:visible; }
+.light-map { max-width:480px; margin:auto; padding:14px; background:#e6dbf0; border-radius:22px; box-shadow:0 6px 0 #cbbbdc; }
+.light-board { position:relative; overflow:hidden; border-radius:14px; background:#fffaf1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr)); aspect-ratio:1; isolation:isolate; }
+.light-cell { min-width:0; min-height:0; border:1px solid #eee2ea; display:grid; place-items:center; position:relative; }
+.light-beam { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+.light-beam polyline { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.light-beam-halo { stroke:#ffcf5c; stroke-width:.2; opacity:.4; }
+.light-beam-core { stroke:#ef9f2c; stroke-width:.06; }
+.light-board .light-mirror { padding:0; border-radius:12px; background:#f2ebf8; border-color:#e2d4ec; cursor:pointer; touch-action:manipulation; }
+@media (hover: hover) { .light-board .light-mirror:hover:not(:disabled) { background:#e9def4; } }
+.light-board .light-mirror:disabled { opacity:1; cursor:default; }
+.light-mirror-glyph { width:100%; height:100%; position:absolute; inset:0; z-index:2; pointer-events:none; }
+.light-board .light-mirror:focus-visible { outline:3px solid #2348b8; outline-offset:-4px; }
+.light-board .light-hinted { outline:3px dashed #a8690f; outline-offset:-5px; }
+.light-target>span,.light-endpoint>span { position:relative; z-index:2; display:grid; place-items:center; }
+.light-friend-art { display:block; width:100%; height:100%; overflow:visible; }
+.light-target>span { width:72%; aspect-ratio:1; }
+.light-endpoint>span { width:84%; gap:0; color:#56456a; }
+.light-endpoint .light-friend-art { width:74%; height:auto; aspect-ratio:1; }
+.light-endpoint b { font-size:10px; font-weight:800; line-height:1.2; white-space:nowrap; padding:1px 6px; border-radius:999px; background:#fff; }
+.light-endpoint.light-lit b { background:#ffe7a3; color:#6d4d37; }
+.light-wall { background:#f6f0f8; }
+.light-wall>.light-friend-art { width:76%; height:auto; position:relative; z-index:2; }
+@media(max-width:600px) {
+ .light-map { padding:9px; border-radius:16px; }
+   .light-endpoint b { font-size:9px; padding:1px 4px; }
+ .light-game .mini-game-heading { flex-wrap:wrap; }
+ .light-game .puzzle-picker { flex-wrap:wrap; }
+ .light-game .puzzle-picker button { flex-basis:70px; }
+}
+@media(forced-colors:active) {
+ .light-beam-core { stroke:Highlight; }
+ .light-beam-halo { display:none; }
+ .light-board .light-mirror { border:2px solid ButtonText; color:ButtonText; }
+ .light-board .light-hinted { outline-color:Highlight; }
+ .light-mirror-glyph :is(rect,path) { stroke:ButtonText; fill:Canvas; }
+ .light-lit>span { outline:2px solid Highlight; }
+ .light-cell { border-color:CanvasText; }
+}
+
+/* Fit the current shelf and keep the board close to its tools on phones. */
+:is(.sticker-badge, .done-badge).sticker-lightlab { --cover-ink:#a36a0d; --cover:#ffe3a0; }
+@media(max-width:760px) {
+ .light-game { display:flex; flex-direction:column; }
+ .light-game .light-map { width:min(100%, 380px); }
+ .light-game>.puzzle-picker { order:4; width:100%; margin:1rem auto 0; }
+ .light-game .discovery-feedback { margin:.8rem auto; }
+ }
+
+/* Three stars in the corner fill in as the beam finds them: no counting needed. */
+.light-game .light-count { gap:2px; padding:.3rem .55rem; }
+.light-count .light-friend-art { width:26px; height:26px; }
+.light-game .discovery-feedback { min-height:1.5em; margin:1.1rem auto .9rem; font-size:1.05rem; font-weight:650; color:#3d3550; }
+/* The beam flows from the sun; mirrors swing; stars and the bulb wake up with a hop. */
+.light-sparks { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.light-sparks span { position:absolute; height:2%; margin-top:-1%; overflow:hidden; transform-origin:0 50%; }
+.light-sparks svg { position:absolute; top:0; height:100%; animation:light-flow 1s linear infinite; }
+.light-sparks line { stroke:#fffbe8; stroke-width:.035; stroke-linecap:round; stroke-dasharray:.07 .33; }
+@keyframes light-flow { to { transform:translateX(var(--spark-gap)); } }
+.light-mirror-turn { transition:transform .28s cubic-bezier(.34,1.4,.64,1); }
+.light-board .light-mirror { transition:background .15s, transform .12s; }
+.light-board .light-mirror:active:not(:disabled) { transform:scale(.94); }
+.light-lit .light-friend-art { animation:light-wake .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes light-wake { from { transform:scale(.7) rotate(-12deg); } to { transform:none; } }
+.light-solved .light-beam-halo { opacity:.75; stroke-width:.26; transition:opacity .4s, stroke-width .4s; }
+.light-solved .light-lit .light-friend-art { animation:light-cheer .7s ease-in-out 2; }
+@keyframes light-cheer { 50% { transform:translateY(-9%) scale(1.08); } }
+.light-hinted::before { content:''; position:absolute; inset:-1px; border-radius:inherit; background:#ffe9b0; opacity:0; animation:glow-in 1.1s ease-in-out infinite; }
+/* Redraw the button's outline, hint or focus, on top of that glow. */
+.light-hinted::after { content:''; position:absolute; inset:-1px; border-radius:inherit; outline:inherit; outline-offset:inherit; }
+html[data-quiet="true"] .light-lit .light-friend-art, html[data-quiet="true"] .light-hinted::before { animation:none; }
+html[data-quiet="true"] .light-sparks { display:none; }
+@media(forced-colors:active) { .light-sparks { display:none; } }

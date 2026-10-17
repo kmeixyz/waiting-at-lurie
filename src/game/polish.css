@@ -1,0 +1,114 @@
+/* Shared polish: every game moves, celebrates and gives feedback the same way.
+   The Calm setting and reduced-motion devices switch all of it off. */
+
+/* Screens ease in rather than snap. They start mostly visible, so a stalled animation never hides a screen;
+   the play area itself does not animate, so the pointing hand keeps its place. */
+:is(.round-intro, .round-result, .goodbye, .continue-strip) { animation: screen-in .34s cubic-bezier(.22, 1, .36, 1) backwards; }
+.game-card { animation: screen-in .4s cubic-bezier(.22, 1, .36, 1) backwards; }
+.game-card:nth-child(2) { animation-delay: .04s; } .game-card:nth-child(3) { animation-delay: .08s; } .game-card:nth-child(4) { animation-delay: .12s; }
+.game-card:nth-child(5) { animation-delay: .16s; } .game-card:nth-child(6) { animation-delay: .2s; }
+@keyframes screen-in { from { opacity: .4; transform: translateY(12px) scale(.99); } }
+
+/* Everything a child taps in a game gives a little under the finger. */
+.game-surface :is(.memory-card, .pop-bubble, .music-pad, .pebble-jar, .pigment-tray button, .postcard-tray button, .picture-choices button, .robot-add button, .sticker-tray button, .puzzle-picker button, .primary-button, .secondary-button):active:not(:disabled, [aria-disabled="true"]) { scale: .95; }
+html[data-quiet="true"] .game-surface :is(button):active { scale: none; }
+
+/* One voice for the line under every puzzle board: short, bold, easy to find. */
+.discovery-feedback { min-height: 1.5em; margin: 1.1rem auto .9rem; font-size: 1.05rem; font-weight: 650; color: #33405a; }
+.discovery-game .puzzle-picker { margin: .25rem auto 1.4rem; }
+.mix-spacer { min-height: 30px; }
+.pigment-tray button { padding-block: .9rem; }
+
+/* A hint glows on the thing to tap, the same way in every puzzle. */
+.pebble-jar.hinted .jar-vessel { position: relative; isolation: isolate; }
+.post-hinted::after, .pebble-jar.hinted .jar-vessel::after { content: ''; z-index: -1; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 6px #ffc96688; opacity: 0; animation: glow-in 1.1s ease-in-out infinite; }
+.pebble-jar.hinted .jar-vessel::after { inset: -5px -2px -2px; }
+.pebble-jar.hinted .jar-vessel { border-color: #d99a1c; }
+.pebble-jar.hinted small { color: #8a5a00; font-size: .85rem; }
+
+/* Move-now Robot Route: just the map. Grid numbers and the key belong to planning mode. */
+.robot-stepper :is(.robot-coordinate, .robot-legend) { display: none; }
+.robot-stepper .robot-notice { min-height: 0; justify-content: center; text-align: center; font-size: 1rem; font-weight: 650; }
+
+/* Paused: the way back into the game comes first and is the biggest thing to tap. */
+.pause-overlay .keep-playing { min-height: 60px; padding-inline: 2.2rem; font-size: 1.15rem; margin-block: .2rem .6rem; }
+
+/* Winning: confetti drifts down behind the badge on every finish screen. */
+.round-result { position: relative; overflow: hidden; }
+.round-result>:not(.win-confetti) { position: relative; z-index: 1; }
+.win-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.win-confetti span { position: absolute; top: -24px; opacity: 0; animation: confetti-fall 2.6s cubic-bezier(.3, .5, .6, 1) both; }
+@keyframes confetti-fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(18px, 460px) rotate(540deg); } }
+.round-result h2 { animation: win-title .5s cubic-bezier(.34, 1.56, .64, 1) .15s backwards; }
+@keyframes win-title { from { opacity: .4; transform: scale(.8); } }
+html[data-quiet="true"] .win-confetti { display: none; }
+@media (prefers-reduced-motion: reduce) { .win-confetti { display: none; } }
+@media (forced-colors: active) { .win-confetti { display: none; } }
+
+/* Match Club deals the same friends as Bubble Pop and Music Pad, on soft cards. */
+.memory-card.open { background: #fff6ea; border-color: #f0dcc2; box-shadow: 0 4px 0 #e2cba9; }
+.memory-card.matched { background: #e3f5e6; border-color: #badbc3; box-shadow: 0 4px 0 #b1d0ba; }
+.memory-card>span:first-child { display: grid; place-items: center; width: 100%; }
+.memory-card>span>svg, .memory-board-small .memory-card>span>svg { width: 72%; height: auto; }
+.memory-card.matched>span>svg { animation: friend-found .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes friend-found { 40% { transform: scale(1.2) rotate(-6deg); } }
+.cover-cards>span>svg { display: block; }
+.puzzle-status { justify-content: center; }
+
+/* The same line of guidance under every board. */
+:is(.mini-game-feedback, .puzzle-area .control-note) { font-size: 1.05rem; font-weight: 650; color: #33405a; line-height: 1.4; }
+/* Color Lab: the closeness bar appears with the first drop. */
+.mix-meter.is-empty { visibility: hidden; }
+
+/* Stickers add up to a small real prize. The book shows how close it is; trading empties the book. */
+.prize-meter { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.1rem; padding: .9rem 1rem; border-radius: 20px; background: #fff6dc; border: 2px solid #f3dc9a; color: #5a4310; }
+.prize-meter>div { display: grid; gap: .45rem; flex: 1 1 9rem; min-width: 0; }
+.prize-meter strong { font-size: 1.05rem; }
+.prize-meter-gift { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #ffe39a; color: #a36a0d; }
+/* Six stickers, one row. */
+.prize-dots { display: flex; gap: 6px; }
+.prize-dots>span { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #cfae5a; background: #fffaf0; }
+.prize-dots>span.is-filled { border: 2px solid #c98f1c; background: #f6c443; box-shadow: inset 0 2px 0 #ffe08a; }
+.prize-meter.is-ready { background: #e9f8ee; border-color: #9fd6b3; color: #1d5a37; }
+.prize-meter.is-ready .prize-meter-gift { background: #bfeacf; color: #1f7a45; animation: prize-wiggle 1.6s ease-in-out infinite; }
+.comfort-sheet .prize-trade { flex: 1 1 100%; min-height: 56px; margin: 0; background: #1f8a4c; font-size: 1.1rem; }
+@keyframes prize-wiggle { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-10deg) scale(1.08); } 85% { transform: rotate(8deg) scale(1.08); } }
+.prize-step { display: grid; justify-items: center; gap: .7rem; text-align: center; }
+.prize-step p { margin: 0; font-size: 1.15rem; color: #2b3445; text-wrap: balance; }
+.prize-step .prize-note { font-size: 1rem; color: #586274; }
+.prize-box { width: 150px; height: 150px; animation: prize-pop .5s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+@keyframes prize-pop { from { transform: scale(.6) rotate(-10deg); } }
+.prize-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; width: 100%; margin-top: .5rem; }
+.prize-actions>button { flex: 1 1 9rem; min-height: 56px; margin: 0; }
+.prize-ticket { display: grid; justify-items: center; gap: .2rem; width: min(100%, 300px); padding: 1rem 1rem 1.2rem; border-radius: 24px; background: #fff6dc; border: 3px dashed #e2b548; color: #5a4310; }
+.prize-ticket strong { font-size: 1.6rem; letter-spacing: -.02em; }
+.prize-ticket span { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.prize-ticket .prize-box { width: 130px; height: 130px; }
+.prize-step>.primary-button { min-height: 52px; margin-top: .4rem; min-width: 10rem; }
+.sticker-sheet h2:focus { outline: none; }
+/* The header bubble and every win screen say how close the prize is. */
+.prize-flag { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1f8a4c; color: #fff; animation: prize-wiggle 1.6s ease-in-out infinite; }
+.prize-progress { display: inline-flex; align-items: center; gap: .4rem; margin: 0 auto .5rem; padding: .35rem .9rem; border-radius: 999px; background: #fff6dc; color: #6a4c08; font-weight: 650; }
+html[data-quiet="true"] :is(.prize-flag, .prize-meter-gift, .prize-box) { animation: none; }
+@media (forced-colors: active) { .prize-dots>span.is-filled { background: Highlight; } .prize-meter, .prize-ticket { border-color: CanvasText; } }
+
+/* Friends everywhere: pebbles, paints and color mixes wear the same little face as the stars and pots. */
+.friend-face { display: block; width: 58%; height: auto; pointer-events: none; }
+.friend-mark { position: absolute; top: 3px; right: 9px; font-style: normal; font-size: .72rem; line-height: 1; color: #fff; opacity: .95; text-shadow: 0 1px 1px #0003; }
+.pebble { position: relative; border-radius: 30px; box-shadow: inset 0 5px 6px #ffffff66, inset 0 -5px 5px #0000000f, 0 2px 0 #00000014; }
+.pebble .friend-face { width: 52%; }
+.jar-vessel { background: linear-gradient(90deg, #eaf3f9, #fff 38%, #f4f9fc 62%, #e6f0f7); border-color: #b9cddb; border-top-color: #cfdde8; }
+.pigment-dot { position: relative; width: 58px; height: 58px; box-shadow: inset 0 4px 5px #ffffff70, inset 0 -4px 4px #0000000f, 0 3px 5px #27342b15; }
+.pigment-dot .friend-mark { top: 4px; right: 6px; font-size: .65rem; }
+.mix-disc>.friend-face { width: 46%; }
+.mix-disc.your-mix { transition: background .25s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.mix-meter.is-matched ~ .pigment-tray { opacity: .9; }
+.color-game:has(.mix-meter.is-matched) .your-mix { transform: scale(1.06); }
+@media (max-width: 600px) { .pigment-dot { width: 52px; height: 52px; } .friend-mark { right: 7px; } }
+@media (forced-colors: active) { .friend-face :is(circle, path, ellipse) { fill: CanvasText; stroke: CanvasText; } }
+
+/* Every label and button reads on one line: no word breaks onto a second row. */
+.prize-actions>button { white-space: nowrap; padding-inline: .9rem; }
+.sticker-grid { padding-inline: .35rem; column-gap: .15rem; }
+.sticker-grid strong { white-space: nowrap; font-size: .74rem; letter-spacing: -.01em; }
+.prize-step p, .prize-meter strong { white-space: nowrap; }
